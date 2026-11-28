@@ -191,6 +191,8 @@ The upload runs only when both hold:
 - the run is on `refs/heads/main`. A dispatch from any other branch measures
   coverage but uploads nothing, because CodeScene analyses `main` alone.
 
-The token is passed to the upload action as its input and is never placed in an
-environment. The uploader pins its own installer, so no checksum variable is
-read. Pull requests never contact CodeScene.
+The token is passed to the upload action as its `access-token` input. The
+action binds it to `CS_ACCESS_TOKEN` in the environment of its upload step
+alone and never writes it to `$GITHUB_ENV`, so later steps do not receive it.
+The uploader pins its own CLI, so no checksum variable is read. Pull requests
+never contact CodeScene.
