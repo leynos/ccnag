@@ -2,6 +2,7 @@
 name = "ccnag"
 version = "0.1.0"
 edition = "2024"
+publish = false
 description = "Nagios / Icinga plugins for managing Claude Code, Codex, CodeRabbit, etc."
 license = "ISC"
 repository = "https://github.com/leynos/ccnag"
