@@ -83,12 +83,12 @@ Testing" section for behaviour, and promote surviving mutants into new tests.
 
 ### Polonius borrow checker
 
-This project compiles with the Polonius alpha analysis (`-Zpolonius=next`) on
-the dated nightly pinned in `rust-toolchain.toml`. `.cargo/config.toml`
-supplies the flag by default; Makefile recipes and workflows that set
-`RUSTFLAGS` must re-state it because the environment value overrides Cargo
-configuration. See [the Polonius policy](polonius.md) for the borrow-centric
-API and audit-tag conventions.
+This project compiles with the Polonius alpha analysis, the default borrow
+checker on the dated nightly pinned in `rust-toolchain.toml`, so no flag
+selects it. Makefile recipes and workflows that set `RUSTFLAGS` must still
+re-state `-D warnings` and the build-standard flags, because the environment
+value overrides Cargo configuration. See [the Polonius policy](polonius.md) for
+the borrow-centric API and audit-tag conventions.
 
 Generated CI and coverage workflows, plus the release workflow rendered for
 applications, pass this base flag through the shared `setup-rust` action's

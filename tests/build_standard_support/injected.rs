@@ -226,7 +226,7 @@ release_make!(
 );
 release_make!(
     keeps_plus_with_flags,
-    "RUSTFLAGS=\"${RUSTFLAGS:+$RUSTFLAGS }-Zpolonius=next\" cargo build --release"
+    "RUSTFLAGS=\"${RUSTFLAGS:+$RUSTFLAGS }-C opt-level=3\" cargo build --release"
 );
 release_make!(assigns_nothing_unquoted, "RUSTFLAGS= cargo build --release");
 release_make!(

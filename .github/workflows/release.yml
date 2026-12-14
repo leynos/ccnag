@@ -76,7 +76,10 @@ jobs:
           use-sccache: 'false'
           # No `toolchain` input: the action installs the channel that
           # rust-toolchain.toml pins, so Dependabot's bumps reach this workflow.
-          rustflags: -Zpolonius=next
+          # Keep RUSTFLAGS non-empty: an inherited value shadows the mold link
+          # flag that .cargo/config.toml sets for Linux, and the release
+          # runners and the cross image have no mold.
+          rustflags: -Zthreads=8
       - name: Log Rust compiler configuration
         run: |-
           rustc --version

@@ -2,8 +2,8 @@
 
 This is a generated project using [Copier](https://copier.readthedocs.io/).
 
-This project uses the Polonius alpha borrow checker (`-Zpolonius=next`) on the
-dated nightly pinned in `rust-toolchain.toml`. See
+This project uses the Polonius alpha borrow checker, the default on the dated
+nightly pinned in `rust-toolchain.toml`. See
 [the Polonius policy](docs/polonius.md) for the compiler and API contract.
 
 ## Documentation

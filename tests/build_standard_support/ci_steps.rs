@@ -63,7 +63,7 @@ impl Action {
 /// policy is pinned both ways: a step that stops denying warnings is a regression where this is
 /// `true`, and a step that starts denying them is drift where a repository deliberately assigns
 /// other flags (an alternative linker, a different frontend flag) and this is `false`.
-pub const COVERAGE_DENIES_WARNINGS: bool = false;
+pub const COVERAGE_DENIES_WARNINGS: bool = true;
 
 /// A step of a workflow file, found by the action it uses.
 struct Step<'a> {

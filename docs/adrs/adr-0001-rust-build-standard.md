@@ -43,14 +43,14 @@ code for coverage.
 
 ## Decision outcome
 
-`.cargo/config.toml` carries `-Zpolonius=next` and `-Zthreads=8` in every
-`rustflags` source and adds `-C link-arg=-fuse-ld=mold` to the Linux table. The
-Makefile composes the same flags into each development recipe, keeping the
-caller's own `RUSTFLAGS`. The coverage recipe assigns its own flags, links with
-`lld` and sets `CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm`. The release recipe
-keeps the caller's flags and adds only the warning deny and the borrow-checker
-flag, so it ships from the platform linker; a direct `cargo build --release`
-takes the configuration's flags unless `RUSTFLAGS` is assigned.
+`.cargo/config.toml` carries `-Zthreads=8` in every `rustflags` source and adds
+`-C link-arg=-fuse-ld=mold` to the Linux table. The Makefile composes the same
+flags into each development recipe, keeping the caller's own `RUSTFLAGS`. The
+coverage recipe assigns its own flags, links with `lld` and sets
+`CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm`. The release recipe keeps the caller's
+flags and adds only the warning deny and the borrow-checker flag, so it ships
+from the platform linker; a direct `cargo build --release` takes the
+configuration's flags unless `RUSTFLAGS` is assigned.
 
 Three contracts hold the decision. `tests/build_standard_contract.rs` reads the
 Cargo configuration sources and the commands `make -n` prints for each target.
