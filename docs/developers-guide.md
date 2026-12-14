@@ -94,11 +94,12 @@ and the release workflow sets only `-Zthreads=8`. See
 conventions.
 
 Generated CI and coverage workflows, plus the release workflow rendered for
-applications, pass this base flag through the shared `setup-rust` action's
-`rustflags` input. Library renders do not include `release.yml`. The pinned
-revision must expose that input, and coverage overrides must repeat the
-selected base flag alongside their `lld` linker flag. Contract tests should
-assert these inputs and combined flags.
+applications, take their base `RUSTFLAGS` from the shared `setup-rust` action,
+whose default is `-D warnings`; the release workflow sets its own `rustflags`
+input, because an inherited value shadows the Linux `mold` link flag in
+`.cargo/config.toml`. Library renders do not include `release.yml`. Coverage
+overrides must repeat `-D warnings` alongside their `lld` linker flag. Contract
+tests should assert these inputs and combined flags.
 
 Development builds use LLVM, the default codegen backend. On Linux targets,
 `.cargo/config.toml` configures clang to link with `mold` so debug builds link

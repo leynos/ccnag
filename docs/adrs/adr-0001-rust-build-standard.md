@@ -79,7 +79,9 @@ The decision outcome above records the state at acceptance, when
 `.cargo/config.toml` carried `-Zpolonius=next` beside `-Zthreads=8` and the
 release recipe added the warning deny and that flag. Polonius alpha has been
 the default borrow checker since nightly-2026-08-06, so the flag selects
-nothing and has been removed from every source. The current state is:
+nothing. Pull request [#120](https://github.com/leynos/ccnag/pull/120) removed
+it from `.cargo/config.toml`, the workflows and the docs, and removed the
+Makefile's `POLONIUS_FLAGS` variable and every use of it. The current state is:
 
 - `.cargo/config.toml` carries `-Zthreads=8` in every `rustflags` source and
   adds `-C link-arg=-fuse-ld=mold` to the Linux table.
