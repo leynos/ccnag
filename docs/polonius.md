@@ -69,6 +69,9 @@ Polonius disabled. An explicit `RUSTFLAGS` value replaces the flags in
 RUSTFLAGS="-Zthreads=8 -Zpolonius=off" cargo check --all-targets --all-features
 ```
 
-A failure on a borrow error in the `-Zpolonius=off` run establishes that the
-design genuinely requires Polonius; it does not make the supported build
-invalid. Run the complete behavioural suite under the normal configuration.
+A borrow error in the `-Zpolonius=off` run, reported at the site you changed,
+establishes that the changed form genuinely requires Polonius; it does not make
+the supported build invalid. A failure at an existing site may already require
+Polonius and says nothing about the change, so match each diagnostic to the
+changed form before classifying it. Run the complete behavioural suite under
+the normal configuration.
