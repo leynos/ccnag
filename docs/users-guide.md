@@ -10,10 +10,11 @@ settings, and documented starter code. Library projects render `src/lib.rs`.
 Application projects render `src/main.rs`, `src/lib.rs`, release automation, and
 `[package.metadata.binstall]` metadata for binary installation.
 
-This project enables the Polonius alpha borrow checker (`-Zpolonius=next`) on
-its dated nightly toolchain. The checked-in Cargo configuration supplies the
-flag to normal builds and editor tooling, while the Makefile and workflows
-re-state it wherever they override `RUSTFLAGS`. See the
+This project uses the Polonius alpha borrow checker, the default on its dated
+nightly toolchain, so no flag selects it. Wherever the Makefile and workflows
+override `RUSTFLAGS`, development recipes re-state `-D warnings` and the
+build-standard flags, coverage states `-D warnings` and the `lld` link flag,
+and the release workflow sets only `-Zthreads=8`. See the
 [Polonius policy](polonius.md) before changing the toolchain or borrow-centric
 APIs.
 
@@ -25,10 +26,9 @@ tools expect LLVM-compatible linker behaviour.
 ### Build standard
 
 Development builds (`make test`, `make lint`, `make typecheck` and the debug
-build) use the parallel `rustc` frontend (`-Zthreads=8`) alongside
-`-Zpolonius=next`, and on Linux the `mold` linker. Install `mold` and `clang`
-before building on Linux: the configuration names them, so a build without them
-fails at link time.
+build) use the parallel `rustc` frontend (`-Zthreads=8`), and on Linux the
+`mold` linker. Install `mold` and `clang` before building on Linux: the
+configuration names them, so a build without them fails at link time.
 
 The flags live in `.cargo/config.toml`, but Cargo applies exactly one
 `rustflags` source and an assigned `RUSTFLAGS` replaces every configuration
@@ -39,9 +39,9 @@ held out on purpose:
 - `make coverage` assigns its own flags, links with `lld` and selects the LLVM
   backend (`CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm`), because Cranelift cannot
   instrument code and a measurement should not depend on the fast flags.
-- `make release` keeps your `RUSTFLAGS` and adds only the warning deny and the
-  borrow-checker flag, so a shipped artefact links with the platform linker. A
-  bare `cargo build --release` is different: it takes the configuration's flags
+- `make release` keeps your `RUSTFLAGS` and adds only the warning deny, so a
+  shipped artefact links with the platform linker. A bare
+  `cargo build --release` is different: it takes the configuration's flags
   unless you assign `RUSTFLAGS` yourself, for example
   `RUSTFLAGS="" cargo build --release`.
 

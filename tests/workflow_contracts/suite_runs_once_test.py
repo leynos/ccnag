@@ -38,11 +38,11 @@ WORKFLOWS = REPOSITORY_ROOT / ".github" / "workflows"
 DOCTEST_COMMAND = "cargo test --doc --workspace --all-features"
 COVERAGE_ACTION = "leynos/shared-actions/.github/actions/generate-coverage@"
 #: The Makefile's DEV_RUST_FLAGS and RUSTDOC_FLAGS, which `make test` gives its
-#: doctest line. Both restate Polonius, because an assigned value replaces
-#: `.cargo/config.toml`'s flags.
+#: doctest line. Both restate the warning denial and the build-standard flags,
+#: because an assigned value replaces `.cargo/config.toml`'s flags.
 DOCTEST_ENV = {
-    "RUSTFLAGS": "-D warnings -Zpolonius=next -Zthreads=8 -C link-arg=-fuse-ld=mold",
-    "RUSTDOCFLAGS": "--cfg docsrs -D warnings -Zpolonius=next",
+    "RUSTFLAGS": "-D warnings -Zthreads=8 -C link-arg=-fuse-ld=mold",
+    "RUSTDOCFLAGS": "--cfg docsrs -D warnings",
 }
 #: The default goal the spelling cases assume: one that runs the suite.
 SUITE_GOAL = "all"

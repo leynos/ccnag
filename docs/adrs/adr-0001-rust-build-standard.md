@@ -7,6 +7,8 @@ the parallel `rustc` frontend and, on Linux, the `mold` linker, with Cranelift
 as the debug code generator. Coverage and release builds stay off the fast
 flags, and coverage selects the LLVM backend explicitly.
 
+Amended on 14 December 2026 (see Amendments): the borrow-checker flag is gone.
+
 ## Date
 
 2026-10-08.
@@ -68,3 +70,20 @@ command to assign the LLVM backend.
   the flags, and the contracts say which one fails when it does not.
 - Re-measure the suite under Cranelift when real tests replace the template
   stub, and when the toolchain pin moves.
+
+## Amendments
+
+### 2026-12-14: the borrow-checker flag is no longer set
+
+The decision outcome above records the state at acceptance, when
+`.cargo/config.toml` carried `-Zpolonius=next` beside `-Zthreads=8` and the
+release recipe added the warning deny and that flag. Polonius alpha has been
+the default borrow checker since nightly-2026-08-06, so the flag selects
+nothing. Pull request [#120](https://github.com/leynos/ccnag/pull/120) removed
+it from `.cargo/config.toml`, the workflows and the docs, and removed the
+Makefile's `POLONIUS_FLAGS` variable and every use of it. The current state is:
+
+- `.cargo/config.toml` carries `-Zthreads=8` in every `rustflags` source and
+  adds `-C link-arg=-fuse-ld=mold` to the Linux table.
+- The release recipe keeps the caller's flags and adds only the warning deny.
+- The coverage steps deny warnings and link with `lld`.

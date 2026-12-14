@@ -6,7 +6,6 @@ publish = false
 description = "Nagios / Icinga plugins for managing Claude Code, Codex, CodeRabbit, etc."
 license = "ISC"
 repository = "https://github.com/leynos/ccnag"
-homepage = "https://github.com/leynos/ccnag"
 readme = "README.md"
 keywords = ["nagios", "icinga", "claude-code", "codex", "code-rabbit"]
 categories = ["development-tools"]

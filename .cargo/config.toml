@@ -1,14 +1,13 @@
-# Enable the Polonius alpha borrow-checking analysis by default so Cargo,
-# rust-analyzer, and verification tools agree about what borrows are legal.
-# An inherited RUSTFLAGS value overrides this table; the generated Makefile and
-# workflows therefore re-state -Zpolonius=next whenever they set RUSTFLAGS.
+# Polonius alpha is the default borrow checker on the pinned nightly (it has
+# been since nightly-2026-08-06), so no flag selects it. An inherited RUSTFLAGS
+# value overrides this table; the generated Makefile and workflows therefore
+# re-state the other flags whenever they set RUSTFLAGS.
 #
 # The development build standard (concordat rule `rust-build-defaults`) adds
 # the parallel rustc frontend to every source and, on Linux, the mold linker.
 # The Makefile composes the same flags into the RUSTFLAGS its recipes set.
 [build]
-rustflags = ["-Zpolonius=next", "-Zthreads=8"]
-rustdocflags = ["-Zpolonius=next"]
+rustflags = ["-Zthreads=8"]
 [unstable]
 codegen-backend = true
 # Native Cargo key for nightlies from 2026-07-31 (rule DF-003): Cargo
@@ -26,4 +25,4 @@ linker = "clang"
 # matches every Linux target, not one architecture; the triple tables above keep only the
 # linker. Other targets, macOS and Windows included, fall through to `[build] rustflags`.
 [target.'cfg(target_os = "linux")']
-rustflags = ["-Zpolonius=next", "-Zthreads=8", "-C", "link-arg=-fuse-ld=mold"]
+rustflags = ["-Zthreads=8", "-C", "link-arg=-fuse-ld=mold"]

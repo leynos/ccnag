@@ -208,11 +208,11 @@ project:
 
 ### Borrow checker: Polonius, not NLL
 
-This repository compiles with the Polonius alpha analysis (`-Zpolonius=next`)
-on the dated nightly pinned in `rust-toolchain.toml`. Internal APIs should be
-borrow-centric: lookups and get-or-create accessors return references, keys are
-cloned only on insertion, and error context is built lazily. See
-`docs/polonius.md` for the full contract.
+This repository compiles with the Polonius alpha analysis, the default borrow
+checker on the dated nightly pinned in `rust-toolchain.toml`. Internal APIs
+should be borrow-centric: lookups and get-or-create accessors return
+references, keys are cloned only on insertion, and error context is built
+lazily. See `docs/polonius.md` for the full contract.
 
 - Never rewrite a site tagged `POLONIUS(...)` into a double lookup, an
   `entry(key.clone())` call, id or index indirection, or eager error context.
@@ -221,7 +221,7 @@ cloned only on insertion, and error context is built lazily. See
 - Respect `POLONIUS-REFUSED(...)` tags. Polonius does not relax aliasing,
   suspension-point, lock-boundary, or thread-boundary constraints.
 - Verify new borrow-sensitive code with the project toolchain and classify it
-  with and without `-Zpolonius=next` as described in `docs/polonius.md`.
+  against plain NLL (`-Zpolonius=off`), as described in `docs/polonius.md`.
 
 - Run `make check-fmt`, `make lint`, and `make test` before committing. These
   targets wrap the following commands, so contributors understand the exact
@@ -269,12 +269,11 @@ cloned only on insertion, and error context is built lazily. See
     formatter check.
 - `make lint`, `make test`, and `make build` append `DEV_RUST_FLAGS` to any
   inherited `RUSTFLAGS`, such as the value CI exports, rather than replacing it.
-  `make release` appends `RUST_FLAGS` and `POLONIUS_FLAGS` instead, and
-  `make coverage` assigns `RUSTFLAGS` outright, replacing any inherited value.
-  The `DEV_RUST_FLAGS` defaults are `-D warnings`, `-Zpolonius=next`,
-  `-Zthreads=8`, and, on Linux, `-C link-arg=-fuse-ld=mold` to select the
-  `mold` linker. `RUSTDOC_FLAGS` defaults to
-  `--cfg docsrs -D warnings -Zpolonius=next`.
+  `make release` appends `RUST_FLAGS` instead, and `make coverage` assigns
+  `RUSTFLAGS` outright, replacing any inherited value. The `DEV_RUST_FLAGS`
+  defaults are `-D warnings`, `-Zthreads=8`, and, on Linux,
+  `-C link-arg=-fuse-ld=mold` to select the `mold` linker. `RUSTDOC_FLAGS`
+  defaults to `--cfg docsrs -D warnings`.
 - Clippy warnings MUST be disallowed.
 - Fix any warnings emitted during tests in the code itself rather than
   silencing them.

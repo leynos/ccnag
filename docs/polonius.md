@@ -1,22 +1,27 @@
 # Polonius borrow-checker policy
 
-This project enables the Polonius alpha borrow-checking analysis
-(`-Zpolonius=next`) on the dated nightly pinned in `rust-toolchain.toml`.
-Polonius accepts borrow-returning control-flow patterns that non-lexical
-lifetimes (NLL) reject, allowing internal APIs to model borrowing directly.
+This project relies on the Polonius alpha borrow-checking analysis, which is
+the default borrow checker on the dated nightly pinned in `rust-toolchain.toml`
+(nightly-2026-08-06 and later), so no compiler flag selects it. Polonius
+accepts borrow-returning control-flow patterns that non-lexical lifetimes (NLL)
+reject, allowing internal APIs to model borrowing directly.
 
 ## Compiler contract
 
-`.cargo/config.toml` enables Polonius for normal Cargo commands and
-rust-analyzer. An inherited `RUSTFLAGS` value overrides that configuration, so
-the Makefile and GitHub Actions workflows re-state `-Zpolonius=next` whenever
-they set `RUSTFLAGS`. Release builds use the same pinned nightly and flag.
+Every Cargo command, rust-analyzer included, uses Polonius on the pinned
+nightly without any flag. An inherited `RUSTFLAGS` value still overrides the
+build flags in `.cargo/config.toml`, so every recipe and workflow step that sets
+`RUSTFLAGS` states the flags it needs: development recipes re-state
+`-D warnings` and the build-standard flags, coverage states `-D warnings` and
+the `lld` link flag, and the release workflow sets only `-Zthreads=8`, which
+keeps the Linux `mold` link flag from `.cargo/config.toml` out of release
+builds. Release builds use the same pinned nightly.
 
 Source builds performed outside this repository, including registry installs,
 do not inherit its toolchain or Cargo configuration. If this crate later ships
 Polonius-only source through a registry, its installation instructions must
-name both the pinned nightly and `RUSTFLAGS=-Zpolonius=next`, or direct users
-to pre-built artefacts.
+name the pinned nightly (or a later one), or direct users to pre-built
+artefacts.
 
 ## Borrow-centric design
 
@@ -56,13 +61,17 @@ make typecheck
 make test
 ```
 
-Then classify the changed form under plain NLL by overriding the checked-in
-flag deliberately:
+Then classify the changed form under plain NLL on the pinned nightly, with
+Polonius disabled. An explicit `RUSTFLAGS` value replaces the flags in
+`.cargo/config.toml`, so restate `-Zthreads=8`:
 
 ```sh
-RUSTFLAGS= cargo +nightly-2026-08-13 check --all-targets --all-features
+RUSTFLAGS="-Zthreads=8 -Zpolonius=off" cargo check --all-targets --all-features
 ```
 
-A no-flag failure establishes that the design genuinely requires Polonius; it
-does not make the supported build invalid. Run the complete behavioural suite
-under the normal Polonius-enabled configuration.
+A borrow error in the `-Zpolonius=off` run, reported at the site you changed,
+establishes that the changed form genuinely requires Polonius; it does not make
+the supported build invalid. A failure at an existing site may already require
+Polonius and says nothing about the change, so match each diagnostic to the
+changed form before classifying it. Run the complete behavioural suite under
+the normal configuration.
