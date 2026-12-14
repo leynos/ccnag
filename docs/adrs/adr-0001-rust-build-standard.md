@@ -7,6 +7,8 @@ the parallel `rustc` frontend and, on Linux, the `mold` linker, with Cranelift
 as the debug code generator. Coverage and release builds stay off the fast
 flags, and coverage selects the LLVM backend explicitly.
 
+Amended on 14 December 2026 (see Amendments): the borrow-checker flag is gone.
+
 ## Date
 
 2026-10-08.
@@ -43,14 +45,14 @@ code for coverage.
 
 ## Decision outcome
 
-`.cargo/config.toml` carries `-Zthreads=8` in every `rustflags` source and adds
-`-C link-arg=-fuse-ld=mold` to the Linux table. The Makefile composes the same
-flags into each development recipe, keeping the caller's own `RUSTFLAGS`. The
-coverage recipe assigns its own flags, links with `lld` and sets
-`CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm`. The release recipe keeps the caller's
-flags and adds only the warning deny and the borrow-checker flag, so it ships
-from the platform linker; a direct `cargo build --release` takes the
-configuration's flags unless `RUSTFLAGS` is assigned.
+`.cargo/config.toml` carries `-Zpolonius=next` and `-Zthreads=8` in every
+`rustflags` source and adds `-C link-arg=-fuse-ld=mold` to the Linux table. The
+Makefile composes the same flags into each development recipe, keeping the
+caller's own `RUSTFLAGS`. The coverage recipe assigns its own flags, links with
+`lld` and sets `CARGO_PROFILE_DEV_CODEGEN_BACKEND=llvm`. The release recipe
+keeps the caller's flags and adds only the warning deny and the borrow-checker
+flag, so it ships from the platform linker; a direct `cargo build --release`
+takes the configuration's flags unless `RUSTFLAGS` is assigned.
 
 Three contracts hold the decision. `tests/build_standard_contract.rs` reads the
 Cargo configuration sources and the commands `make -n` prints for each target.
@@ -68,3 +70,18 @@ command to assign the LLVM backend.
   the flags, and the contracts say which one fails when it does not.
 - Re-measure the suite under Cranelift when real tests replace the template
   stub, and when the toolchain pin moves.
+
+## Amendments
+
+### 2026-12-14: the borrow-checker flag is no longer set
+
+The decision outcome above records the state at acceptance, when
+`.cargo/config.toml` carried `-Zpolonius=next` beside `-Zthreads=8` and the
+release recipe added the warning deny and that flag. Polonius alpha has been
+the default borrow checker since nightly-2026-08-06, so the flag selects
+nothing and has been removed from every source. The current state is:
+
+- `.cargo/config.toml` carries `-Zthreads=8` in every `rustflags` source and
+  adds `-C link-arg=-fuse-ld=mold` to the Linux table.
+- The release recipe keeps the caller's flags and adds only the warning deny.
+- The coverage steps deny warnings and link with `lld`.

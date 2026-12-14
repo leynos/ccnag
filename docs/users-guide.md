@@ -11,10 +11,12 @@ Application projects render `src/main.rs`, `src/lib.rs`, release automation, and
 `[package.metadata.binstall]` metadata for binary installation.
 
 This project uses the Polonius alpha borrow checker, the default on its dated
-nightly toolchain, so no flag selects it. The Makefile and workflows re-state
-`-D warnings` and the build-standard flags wherever they override `RUSTFLAGS`.
-See the [Polonius policy](polonius.md) before changing the toolchain or
-borrow-centric APIs.
+nightly toolchain, so no flag selects it. Wherever the Makefile and workflows
+override `RUSTFLAGS`, development recipes re-state `-D warnings` and the
+build-standard flags, coverage states `-D warnings` and the `lld` link flag,
+and the release workflow sets only `-Zthreads=8`. See the
+[Polonius policy](polonius.md) before changing the toolchain or borrow-centric
+APIs.
 
 Development builds use LLVM, the default codegen backend. On Linux targets,
 `.cargo/config.toml` configures clang to link with `mold` so local debug builds

@@ -221,7 +221,7 @@ lazily. See `docs/polonius.md` for the full contract.
 - Respect `POLONIUS-REFUSED(...)` tags. Polonius does not relax aliasing,
   suspension-point, lock-boundary, or thread-boundary constraints.
 - Verify new borrow-sensitive code with the project toolchain and classify it
-  against plain NLL on stable, as described in `docs/polonius.md`.
+  against plain NLL (`-Zpolonius=off`), as described in `docs/polonius.md`.
 
 - Run `make check-fmt`, `make lint`, and `make test` before committing. These
   targets wrap the following commands, so contributors understand the exact
